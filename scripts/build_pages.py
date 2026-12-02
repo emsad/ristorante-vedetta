@@ -20,10 +20,10 @@ JS_VERSION = "28"
 
 NAV = [
     ("storia", "/storia/", "La storia"),
-    ("menu", "/menu/", "I menu"),
-    ("eventi", "/eventi/", "Eventi"),
-    ("recensioni", "/#recensioni", "Recensioni"),
-    ("contatti", "/contatti/", "Contatti"),
+    ("menu", "/#menu", "I menu"),
+    ("occasioni", "/#occasioni", "Le occasioni"),
+    ("recensioni", "/#recensioni", "Le recensioni"),
+    ("contatti", "/#contatti", "Contatti"),
 ]
 
 WORDMARK = (
@@ -56,17 +56,17 @@ def header(active: str) -> str:
           <div class="mobile-nav-links">
 {nav_links(active)}
           </div>
-          <a class="mobile-nav-cta" href="/contatti/#prenota">Prenota un tavolo</a>
+          <a class="mobile-nav-cta" href="/#contatti">Prenota un tavolo</a>
         </div>
       </nav>
-      <a class="header-cta" href="/contatti/#prenota">Prenota un tavolo</a>
+      <a class="header-cta" href="/#contatti">Prenota un tavolo</a>
     </header>"""
 
 
 FOOTER = f"""    <footer class="site-footer">
       <a class="wordmark footer-wordmark" href="/" aria-label="Vedetta, torna alla homepage">{WORDMARK}</a>
       <p>Le cose buone non passano mai.</p>
-      <nav aria-label="Collegamenti nel footer"><a href="/storia/">Storia</a><a href="/menu/">Menu</a><a href="/eventi/">Eventi</a><a href="/#recensioni">Recensioni</a><a href="/contatti/">Contatti</a></nav>
+      <nav aria-label="Collegamenti nel footer"><a href="/storia/">Storia</a><a href="/#menu">Menu</a><a href="/#occasioni">Occasioni</a><a href="/#recensioni">Recensioni</a><a href="/#contatti">Contatti</a></nav>
       <div class="footer-legal"><span>Ristorante Vedetta · Via Buttafuoco, 21 · 25123 Brescia</span><span>P. IVA da inserire</span><a href="/privacy/">Privacy</a><a href="/cookie/">Cookie</a></div>
     </footer>"""
 
