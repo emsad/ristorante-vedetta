@@ -16,3 +16,18 @@ orari, numero WhatsApp e testi legali del footer.
 Il numero di telefono e l'indirizzo sono stati verificati su elenchi pubblici;
 vanno comunque confermati dal ristorante. Il pulsante WhatsApp resta disattivo
 finché non viene fornito il numero corretto.
+
+## Pagine interne
+
+Oltre alla homepage (`dist/index.html`) ci sono: `/storia/`, `/menu/`, `/eventi/`,
+`/contatti/`, `/privacy/`, `/cookie/` e `404.html`.
+
+Il contenuto di ogni pagina sta in `src/pages/<pagina>.html`; header e footer sono
+in `scripts/build_pages.py`. Dopo una modifica rigenera le pagine con:
+
+    python3 scripts/build_pages.py
+
+I punti da completare con il ristorante sono segnati nel codice con
+`<!-- DA COMPLETARE -->` o `<!-- DA CONFERMARE -->` (storia, tappe, orari) e
+nelle pagine legali (ragione sociale e P. IVA). Il modulo eventi non ha un
+backend: prepara un'email a ristorantevedetta@gmail.com dal programma di posta.
