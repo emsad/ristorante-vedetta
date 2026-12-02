@@ -130,7 +130,7 @@ function renderMenu(id) {
   menuPanel.replaceChildren(...contents);
 }
 
-fetch('/menus.json')
+if (menuPanel) fetch('/menus.json')
   .then((response) => {
     if (!response.ok) throw new Error('Menu non disponibile');
     return response.json();
@@ -393,3 +393,16 @@ function scheduleHeroAutoplay() {
 document.addEventListener('visibilitychange', scheduleHeroAutoplay);
 reducedMotionPreference.addEventListener?.('change', scheduleHeroAutoplay);
 scheduleHeroAutoplay();
+
+document.querySelectorAll('form[data-mailto-form]').forEach((form) => {
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const lines = [...form.elements]
+      .filter((field) => field.name && field.value.trim())
+      .map((field) => `${field.name}: ${field.value.trim()}`);
+    const subject = encodeURIComponent(form.dataset.subject || 'Richiesta dal sito');
+    const body = encodeURIComponent(`${lines.join('\n')}\n`);
+    window.location.href = `mailto:${form.dataset.mailtoForm}?subject=${subject}&body=${body}`;
+  });
+});
